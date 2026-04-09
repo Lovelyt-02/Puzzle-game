@@ -1,29 +1,41 @@
-import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Switch } from 'react-native';
+import { resetGame } from '../utils/storage';
+import { router } from 'expo-router';
+import { useSettings } from '@/context/SettingsContext';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+export default function Modal() {
+  const { soundEnabled, setSoundEnabled, hapticsEnabled, setHapticsEnabled } = useSettings();
 
-export default function ModalScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
-      <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
-      </Link>
-    </ThemedView>
+    <View style={{ flex: 1, padding: 20 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 20 }}>Settings</Text>
+
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+        <Text style={{ fontSize: 18 }}>Sound Effects & Music</Text>
+        <Switch value={soundEnabled} onValueChange={setSoundEnabled} />
+      </View>
+
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+        <Text style={{ fontSize: 18 }}>Haptic Feedback</Text>
+        <Switch value={hapticsEnabled} onValueChange={setHapticsEnabled} />
+      </View>
+
+      <View style={{ height: 1, backgroundColor: '#eee', marginVertical: 10 }} />
+
+      <TouchableOpacity
+        onPress={async () => {
+          await resetGame();
+          router.replace('/');
+        }}
+        style={{ marginTop: 20 }}
+      >
+        <Text>🔄 Reset Game</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={{ marginTop: 20 }}>
+        <Text>❓ Help</Text>
+      </TouchableOpacity>
+
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-});
